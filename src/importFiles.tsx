@@ -1,11 +1,14 @@
 import { open, showHUD, showToast, Toast } from "@raycast/api";
 import { buildDeeplink } from "./utils/deeplink";
-import { checkComprestoInstallation } from "./utils/checkInstall";
+import { getComprestoApp, showNotInstalledToast } from "./utils/checkInstall";
 import { getSelectedPaths, pluralize } from "./utils/files";
 
 export default async function Command() {
-  const isInstalled = await checkComprestoInstallation();
-  if (!isInstalled) return;
+  const app = await getComprestoApp();
+  if (!app) {
+    await showNotInstalledToast();
+    return;
+  }
 
   const paths = await getSelectedPaths();
   if (paths.length === 0) {

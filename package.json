@@ -18,6 +18,20 @@
       "mode": "view"
     },
     {
+      "name": "quickCompress",
+      "title": "Quick Compress Files",
+      "subtitle": "Compresto",
+      "description": "Compress the files or folders selected in Finder with the options you last used in Compress Files",
+      "mode": "no-view"
+    },
+    {
+      "name": "compressClipboard",
+      "title": "Compress Clipboard",
+      "subtitle": "Compresto",
+      "description": "Compress the files or image on the clipboard with the options you last used in Compress Files",
+      "mode": "no-view"
+    },
+    {
       "name": "importFiles",
       "title": "Import Files",
       "subtitle": "Compresto",
