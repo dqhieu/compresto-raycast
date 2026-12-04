@@ -1,5 +1,15 @@
 # Compresto Changelog
 
+## [Fixes and new compression options] - {PR_MERGE_DATE}
+
+- Detect the Setapp version of Compresto
+- Fix files whose names contain characters such as &, # or % not being sent to Compresto correctly
+- Show a message instead of loading forever when nothing is selected in Finder
+- Show only the options that apply to the selected files, and skip files Compresto can't compress
+- Add Highest quality, MOV, GIF and MP3 video output, AVIF image output and removing audio
+- Add PDF and EPUB quality, subfolder processing for folders, and a custom output folder
+- Update to the latest Raycast API
+
 ## [Rename product] - 2025-06-22
 
 - Rename to Compresto. Visit us at https://compresto.app

@@ -1,27 +1,28 @@
-import { getApplications, showToast, Toast, open } from "@raycast/api";
+import { getApplications, open, showToast, Toast } from "@raycast/api";
 
-async function isCompressXInstalled() {
+// The direct download build and the Setapp build use different bundle IDs.
+const COMPRESTO_BUNDLE_IDS = ["com.hieudinh.CompressX", "com.hieudinh.Compresto-setapp"];
+
+export const isComprestoInstalled = async (): Promise<boolean> => {
   const applications = await getApplications();
-  return applications.some(({ bundleId }) => bundleId === "com.hieudinh.CompressX");
-}
+  return applications.some(({ bundleId }) => bundleId !== undefined && COMPRESTO_BUNDLE_IDS.includes(bundleId));
+};
 
-export async function checkCompressXInstallation(): Promise<boolean> {
-  const isInstalled = await isCompressXInstalled();
-  if (!isInstalled) {
-    const options: Toast.Options = {
-      style: Toast.Style.Failure,
-      title: "Compresto is not installed.",
-      message: "Install it from: https://compresto.app",
-      primaryAction: {
-        title: "Go to https://compresto.app",
-        onAction: (toast) => {
-          open("https://compresto.app");
-          toast.hide();
-        },
+export const checkComprestoInstallation = async (): Promise<boolean> => {
+  const isInstalled = await isComprestoInstalled();
+  if (isInstalled) return true;
+
+  await showToast({
+    style: Toast.Style.Failure,
+    title: "Compresto is not installed",
+    message: "Install it from https://compresto.app",
+    primaryAction: {
+      title: "Go to compresto.app",
+      onAction: (toast) => {
+        open("https://compresto.app");
+        toast.hide();
       },
-    };
-
-    await showToast(options);
-  }
-  return isInstalled;
-}
+    },
+  });
+  return false;
+};
