@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/dqhieu/compresto-raycast/blob/main/assets/compressx-icon.png?raw=true" width="128">
+  <img src="https://github.com/dqhieu/compresto-raycast/blob/main/assets/compresto-icon.png?raw=true" width="128">
   <h1 align="center">Compresto</h1>
 </p>
 
